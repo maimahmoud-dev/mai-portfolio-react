@@ -57,7 +57,8 @@
         chip.style.setProperty("--i", String(Math.min(index, 12)));
       });
     });
-    if ("IntersectionObserver" in window && !reduceMotion) {
+    if (reduceMotion) document.documentElement.classList.add("anim-fade");
+    if ("IntersectionObserver" in window) {
       var skillIO = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) entry.target.classList.add("in");
