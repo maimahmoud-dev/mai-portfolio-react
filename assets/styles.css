@@ -651,12 +651,12 @@ a { color: inherit; text-decoration: none; }
   transition-delay: var(--d), var(--d), 0ms, 0ms, 0ms, 0ms, 0ms;
 }
 
-.anim .skill-group li { opacity: 0; transform: translateY(14px) scale(0.97); }
+.anim .skill-group li { opacity: 0; transform: translateY(18px) scale(0.96); }
 
 .anim .skill-group.in li {
   opacity: 1;
   transform: none;
-  --d: calc(var(--i, 0) * 65ms);
+  --d: calc(var(--i, 0) * 80ms);
 }
 
 @media (hover: hover) {

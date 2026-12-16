@@ -14,7 +14,9 @@
   window.addEventListener("scroll", onScroll, { passive: true });
 
   /* reveal on scroll, with a safety net so nothing can stay hidden */
-  var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal")).filter(function (el) {
+    return !el.classList.contains("skill-group");
+  });
   if (reveals.length && "IntersectionObserver" in window && !reduceMotion) {
     document.documentElement.classList.add("anim");
     var io = new IntersectionObserver(
@@ -55,6 +57,17 @@
         chip.style.setProperty("--i", String(Math.min(index, 12)));
       });
     });
+    if ("IntersectionObserver" in window && !reduceMotion) {
+      var skillIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) entry.target.classList.add("in");
+          else entry.target.classList.remove("in");
+        });
+      }, { threshold: 0.16, rootMargin: "0px 0px -8% 0px" });
+      Array.prototype.forEach.call(groups, function (group) { skillIO.observe(group); });
+    } else {
+      Array.prototype.forEach.call(groups, function (group) { group.classList.add("in"); });
+    }
     if (!reduceMotion) {
       var pending = 0, lastX = 0, lastY = 0;
       skillSection.addEventListener("pointermove", function (event) {
