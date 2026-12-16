@@ -29,9 +29,20 @@
       { rootMargin: "0px 0px -6% 0px", threshold: 0.06 }
     );
     reveals.forEach(function (el) { io.observe(el); });
+    /* safety net: never let content above the fold stay hidden */
     window.setTimeout(function () {
-      reveals.forEach(function (el) { el.classList.add("in"); });
-    }, 2200);
+      reveals.forEach(function (el) {
+        if (el.getBoundingClientRect().top < window.innerHeight * 1.1) {
+          el.classList.add("in");
+        }
+      });
+    }, 1200);
+    /* if the observer never fired at all, show everything */
+    window.setTimeout(function () {
+      if (!document.querySelector(".anim .reveal.in")) {
+        reveals.forEach(function (el) { el.classList.add("in"); });
+      }
+    }, 3000);
   }
 
   /* rotating role line */
