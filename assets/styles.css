@@ -328,7 +328,7 @@ a { color: inherit; text-decoration: none; }
 .stats {
   margin-top: 58px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 2px;
   border-top: 1px solid var(--line-dark);
   padding-top: 26px;
@@ -672,6 +672,28 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- experience ---------- */
 
+.exp-group + .exp-group { margin-top: clamp(36px, 5vw, 56px); }
+
+.exp-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.exp-label::before {
+  content: "";
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
 .timeline li {
   display: grid;
   grid-template-columns: 210px minmax(0, 1fr);
@@ -691,7 +713,8 @@ a { color: inherit; text-decoration: none; }
   font-variant-numeric: tabular-nums;
 }
 
-.what h3 {
+.what h4 {
+  margin: 0;
   font-size: clamp(1.05rem, 1.6vw, 1.22rem);
   font-weight: 650;
   letter-spacing: -0.02em;
@@ -853,6 +876,7 @@ a { color: inherit; text-decoration: none; }
   .timeline .when { padding-top: 0; }
   .education { grid-template-columns: minmax(0, 1fr); }
   .stats { grid-template-columns: repeat(2, 1fr); gap: 22px 0; }
+  .stats > div:nth-child(5) { grid-column: 1 / 2; }
   .stats > div:nth-child(2n) { padding-right: 0; }
 }
 
