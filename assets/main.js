@@ -45,6 +45,36 @@
     }, 3000);
   }
 
+  /* skills: stagger the chips in and let a soft glow follow the pointer */
+  var skillSection = document.getElementById("skills");
+  if (skillSection) {
+    var groups = skillSection.querySelectorAll(".skill-group");
+    Array.prototype.forEach.call(groups, function (group) {
+      var chips = group.querySelectorAll("li");
+      Array.prototype.forEach.call(chips, function (chip, index) {
+        chip.style.setProperty("--i", String(Math.min(index, 12)));
+      });
+    });
+    if (!reduceMotion) {
+      var pending = 0, lastX = 0, lastY = 0;
+      skillSection.addEventListener("pointermove", function (event) {
+        lastX = event.clientX;
+        lastY = event.clientY;
+        if (pending) return;
+        pending = window.requestAnimationFrame(function () {
+          pending = 0;
+          var box = skillSection.getBoundingClientRect();
+          skillSection.style.setProperty("--mx", (lastX - box.left) + "px");
+          skillSection.style.setProperty("--my", (lastY - box.top) + "px");
+        });
+      }, { passive: true });
+      skillSection.addEventListener("pointerleave", function () {
+        skillSection.style.removeProperty("--mx");
+        skillSection.style.removeProperty("--my");
+      });
+    }
+  }
+
   /* rotating role line */
   var roleEl = document.getElementById("role");
   var roles = [
